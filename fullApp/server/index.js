@@ -2,12 +2,12 @@ require("dotenv").config();
 
 const fs = require("fs");
 const path = require("path");
+const http = require("http");
 const https = require("https");
 const express = require("express");
 const os = require("os");
 const crypto = require("crypto");
-
-const { Server } = require("socket.io");
+const cors = require("cors");
 
 const {
   redeemCoupon,
@@ -35,8 +35,10 @@ const {
 const { sendTripDetails, sendTripCoupon } = require("./services/mailer");
 
 const app = express();
+const isProd = process.env.NODE_ENV === "production";
 
 // CORE MIDDLEWARE (FIRST)
+app.use(cors());
 // Increase payload limit to handle base64 face images
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
@@ -253,91 +255,47 @@ app.get("/api/health", (req, res) => {
 });
 
 
- //HTTPS SERVER
-
-const server = https.createServer(
-  {
-    key: fs.readFileSync(process.env.SSL_KEY),
-    cert: fs.readFileSync(process.env.SSL_CERT),
-  },
-  app
-);
+// SERVER SETUP
+let server;
+if (isProd) {
+  server = http.createServer(app);
+} else {
+  server = https.createServer(
+    {
+      key: fs.readFileSync(process.env.SSL_KEY),
+      cert: fs.readFileSync(process.env.SSL_CERT),
+    },
+    app
+  );
+}
 
 
  //SOCKET.IO
 
 
-const io = new Server(server, {
-  cors: { origin: true },
-});
-
-
  //SOCKET LOGIC (UNCHANGED)
- 
-io.on("connection", (socket) => {
-  socket.on("newTrip", async (trip) => {
-    const tripObject = await createTrip(trip);
-    socket.emit("tripCreated", tripObject);
-  });
-
-})
-
 
 
  //VITE Middleware for dev.
 async function start() {
-  const { createServer: createViteServer } = require("vite");
-
-  const vite = await createViteServer({
-    root: path.resolve(__dirname, "../client"),
-    appType: "custom",
-    server: {
-      middlewareMode: true,
-      hmr: {
-        server,
-        protocol: "wss",
-      },
-    },
-  });
-
-  // Vite middleware LAST
-  app.use(vite.middlewares);
-
-  // fallback LAST OF ALL
-  app.use(async (req, res, next) => {
-    // Let API routes pass through
-    if (req.url.startsWith("/api")) return next();
-
-    // Only handle page navigation (GET requests)
-    if (req.method !== "GET") return next();
-
-    try {
-      const template = fs.readFileSync(
-        path.resolve(__dirname, "../client/index.html"),
-        "utf-8"
-      );
-
-      const html = await vite.transformIndexHtml(req.originalUrl, template);
-
-      res.status(200).set({ "Content-Type": "text/html" }).end(html);
-    } catch (e) {
-      next(e);
-    }
-  });
-
   
    //START SERVER
    
 
-  server.listen(process.env.PORT, () => {
-    const networkInterfaces = os.networkInterfaces();
+  const PORT = process.env.PORT || 443;
+  server.listen(PORT, () => {
+    if (isProd) {
+      console.log(`Server running on port ${PORT}`);
+    } else {
+      const networkInterfaces = os.networkInterfaces();
 
-    console.log("cmd+click ↓");
+      console.log("cmd+click ↓");
 
-    for (const interfaceName in networkInterfaces) {
-      for (const iface of networkInterfaces[interfaceName] || []) {
-        if (iface.family === "IPv4" && !iface.internal) {
-          console.log(`https://${iface.address}:${process.env.PORT}\n`);
+      for (const interfaceName in networkInterfaces) {
+        for (const iface of networkInterfaces[interfaceName] || []) {
+          if (iface.family === "IPv4" && !iface.internal) {
+            console.log(`https://${iface.address}:${PORT}\n`);
+          }
         }
       }
     }
