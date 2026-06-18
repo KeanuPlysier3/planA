@@ -1,5 +1,7 @@
+const API_URL = import.meta.env.VITE_API_URL || window.location.origin;
+
 export async function getLeaderboard(tripId){
-  const res = await fetch(`${window.location.origin}/api/leaderboards/${tripId}`);
+  const res = await fetch(`${API_URL}/api/leaderboards/${tripId}`);
   if (!res.ok) {
     throw new Error("Failed to fetch leaderboard");
   } 
@@ -7,7 +9,7 @@ export async function getLeaderboard(tripId){
 }
 
 export async function createTrip(data) {
-  const res = await fetch(`${window.location.origin}/api/trip`, {
+  const res = await fetch(`${API_URL}/api/trip`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,7 +34,7 @@ export async function createTrip(data) {
 }
 
 export async function getAllTrips() {
-  const res = await fetch(`${window.location.origin}/api/trips`);
+  const res = await fetch(`${API_URL}/api/trips`);
 
   if (!res.ok) {
     throw new Error("Failed to fetch trips");
@@ -43,7 +45,7 @@ export async function getAllTrips() {
 
 
 export async function getCoupon(couponId) {
-  const res = await fetch(`${window.location.origin}/api/coupon/${couponId}`);
+  const res = await fetch(`${API_URL}/api/coupon/${couponId}`);
   if (!res.ok) {
     throw new Error("Failed to fetch coupon");
   }
@@ -53,7 +55,7 @@ export async function getCoupon(couponId) {
 
 
 export async function redeemCoupon(couponId) {
-  const res = await fetch(`${window.location.origin}/api/coupon/redeem/${couponId}`);
+  const res = await fetch(`${API_URL}/api/coupon/redeem/${couponId}`);
   if (!res.ok) {
     throw new Error("Failed to fetch coupon");
   }
@@ -63,7 +65,7 @@ export async function redeemCoupon(couponId) {
 
 
 export async function getTrip(tripId, playerId) {
-  const res = await fetch(`${window.location.origin}/api/trips/${tripId}/${playerId}`);
+  const res = await fetch(`${API_URL}/api/trips/${tripId}/${playerId}`);
 
   if (!res.ok) {
     throw new Error("Failed to fetch trip");
@@ -73,7 +75,7 @@ export async function getTrip(tripId, playerId) {
 }
 
 export async function createTripVote(data) {
-  const res = await fetch(`${window.location.origin}/api/trips/vote`, {
+  const res = await fetch(`${API_URL}/api/trips/vote`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -117,19 +117,6 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
       playerId = crypto.randomUUID();
       localStorage.setItem("playerId", playerId);
     }
-
-    socket = io();
-
-    socket.on("connect", () => {
-      console.log("Connected:", socket.id);
-      socket.emit("identify", { playerId });
-    });
-
-    socket.on("clients", (data) => {
-      console.log("Clients:", data);
-    });
-
-    return () => socket.disconnect();
   }, []);
 
   useEffect(() => {
