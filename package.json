@@ -1,0 +1,8 @@
+{
+  "name": "project-root",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd fullApp/server && npm ci",
+    "serve": "cd fullApp/server && node index.js"
+  }
+}
