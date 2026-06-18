@@ -2,7 +2,10 @@ import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import routes from "./routes.jsx";
 
-const router = createBrowserRouter(routes);
+// This tells React to ignore the "/dist" part of the URL
+const router = createBrowserRouter(routes, {
+  basename: "/dist" 
+});
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <RouterProvider router={router} />
