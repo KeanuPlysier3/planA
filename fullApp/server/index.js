@@ -30,7 +30,8 @@ const {
   getDateVotesByTripId,
   getDateVotesWithImagesByTripId,
 
-  getHighestTripScore, } = require("./services/trips");
+  getHighestTripScore,
+  clearTripData } = require("./services/trips");
 
 const { sendTripDetails, sendTripCoupon } = require("./services/mailer");
 
@@ -229,6 +230,7 @@ app.post("/api/trips/vote", async (req, res) => {
         console.log(`[SERVER] Sending trip coupon to highest scorer: ${highestScorer.email}`);
         await sendTripCoupon(highestScorer.email, couponId, trip.trip.cafe_name, finalDate);
       }
+      await clearTripData(tripId);
     }
   }
 

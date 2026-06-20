@@ -2,9 +2,9 @@ import { Form } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import flatpickr from "flatpickr";
 import "flatpickr/dist/flatpickr.min.css";
-import { io } from "socket.io-client";
 
-import InitiatorFormNavigation from "./initiatorFormNavigation";
+
+import FormNavigation from "./initiatorFormNavigation";
 
 import pfpSrc from "../assets/images/Planning/step1/pfp.avif";
 import buidlSrc from "../assets/images/Planning/step1/building.avif";
@@ -26,8 +26,6 @@ import wineSrc2 from "../assets/images/Planning/step5/wine.avif";
 import diceSrc from "../assets/images/Planning/step5/dice.avif";
 
 
-let socket;
-
 export default function InitiatorForm({ actionData, nickname, score, image }) {
   console.log(actionData?.cafeId);
   const moods = [
@@ -36,7 +34,6 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
     {mood:"Mocktails & chill", path: coffeeSrc},
     {mood:"Wine & refined", path: wineSrc2},
   ];
-
 
 
   const [formState, setFormState] = useState(0);
@@ -218,7 +215,7 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
           <div className="form-container"> 
            <fieldset className="form-container-step">
             <legend className="visually-hidden">Step 1: Select possible dates</legend>
-            <InitiatorFormNavigation currentStep={formState} setStep={setFormState} />
+              <FormNavigation currentStep={formState} setStep={setFormState} page="initiator" canGoNext={canGoNext} />
 
             <div className="form__text-content">
             <h2 className="title">Dates</h2>
@@ -234,7 +231,7 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
           <div className="form-container"> 
            <fieldset className="form-container-step">
             <legend className="visually-hidden">Step 2: Expected number of players</legend>
-            <InitiatorFormNavigation currentStep={formState} setStep={setFormState} />
+              <FormNavigation currentStep={formState} setStep={setFormState} page="initiator" canGoNext={canGoNext} />
 
             <div className="form__text-content">
             <h2 className="title">Players</h2>
@@ -300,8 +297,7 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
           <div className="form-container">
             <fieldset className="form-container-step">
               <legend className="visually-hidden">Step 3: Budget selection</legend>
-              <InitiatorFormNavigation currentStep={formState} setStep={setFormState} />
-
+              <FormNavigation currentStep={formState} setStep={setFormState} page="initiator" canGoNext={canGoNext} />
               <div className="form__text-content">
                 <h2 className="title">Budget</h2>
                 <p>what's the budget for the day?</p>
@@ -350,7 +346,7 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
          <div className="form-container"> 
            <fieldset className="form-container-step">
             <legend className="visually-hidden">Step 4: Select bar mood preferences</legend>
-            <InitiatorFormNavigation currentStep={formState} setStep={setFormState} />
+              <FormNavigation currentStep={formState} setStep={setFormState} page="initiator" canGoNext={canGoNext} />
 
             <div className="form__text-content">
             <h2 className="title">Preferences</h2>
@@ -406,8 +402,7 @@ export default function InitiatorForm({ actionData, nickname, score, image }) {
             <div className="form-container">
               <fieldset className="form-container-step">
                 <legend className="visually-hidden">Step 5: Contact details</legend>
-                <InitiatorFormNavigation currentStep={formState === 6 ? 5 : formState} setStep={setFormState} />
-
+                <FormNavigation currentStep={formState} setStep={setFormState} page="initiator" canGoNext={canGoNext} />
                 <div className="form__text-content">
                   <h2 className="title">Contact</h2>
                   <p>To send final trip info after everyone participated.</p>

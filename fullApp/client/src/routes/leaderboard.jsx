@@ -63,7 +63,7 @@ export default function Leaderboard() {
                 <div className={`succes__container ${isFading ? "fade-out" : ""}`}>
                     <img src={successSrc} alt="check mark" />
                     <h2 className="title">Succes!</h2>
-                    <p className="subtitle">you succesfully created a trip!</p>
+                    <p className="subtitle">nice!</p>
                 </div>
                 )}
 
@@ -144,14 +144,9 @@ export default function Leaderboard() {
 
                     {!initiatorPage && (
                     <>
-                    <h3 className="leaderboard__subtitle">Looks like you're in the lead!</h3>
-                    <p className="text leaderboard__cta-text">Now <span className="highlight-bold">let's plan a trip </span> and invite your friends to <span className="highlight-bold">fill this leaderboard!</span></p>
-                    <button className="button__arrow-fill" >
-                        <p>Plan the trip!</p>
-                        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M0.750127 0.75C0.750127 0.75 8.75006 6.64187 8.75006 8.75C8.75006 10.8583 0.750061 16.75 0.750061 16.75" stroke="#C3C3C3" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </button>
+                    <h3 className="leaderboard__subtitle">Wait for your friends!</h3>
+                    <p className="text leaderboard__cta-text">Wait untill all your friends have played the game!</p>
+            
                         </>
                     )}
                 </div>
