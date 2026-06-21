@@ -109,7 +109,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
 
             {onboardingState === 3 && (
                 <section key={onboardingState} className="onboarding onboarding-4">
-                    <button className="onboarding__skip" type="button" onClick={() => setOnboardingState(5)}>
+                    <button className="onboarding__skip" type="button" onClick={() => setOnboardingState(4)}>
                         <p>skip</p>
                         <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.750127 0.75C0.750127 0.75 8.75006 6.64187 8.75006 8.75C8.75006 10.8583 0.750061 16.75 0.750061 16.75" stroke="#79775B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
