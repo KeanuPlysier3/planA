@@ -13,7 +13,7 @@ export async function LeaderboardLoader({ params }) {
     const receivedTrip = await getTrip(tripId, playerId);
 
     if (receivedTrip?.closed) {
-        return redirect(`/error/closed`);
+        // return redirect(`/error/closed`);
     }
 
     const leaderboard = await getLeaderboard(tripId);

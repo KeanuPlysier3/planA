@@ -4,6 +4,7 @@ const db = require("./db");
 
 //redeem Coupon
 const redeemCoupon = async (couponId) => {
+    // Update coupon status to 'redeemed' for the given coupon ID.
     await db.query(
         `
         UPDATE coupons
@@ -15,6 +16,7 @@ const redeemCoupon = async (couponId) => {
 };
 
 const getCoupon = async (couponId) => {
+    // Retrieve coupon information by its unique ID.
     const [couponRows] = await db.query(
         `SELECT * FROM coupons WHERE id = ?`,
         [couponId]
@@ -23,6 +25,7 @@ const getCoupon = async (couponId) => {
     const coupon = couponRows[0];
     const tripId = coupon.trip_id;
 
+    // Fetch the trip details and associated cafe metadata for the coupon.
     const [tripRows] = await db.query(
         `
         SELECT 
@@ -60,6 +63,7 @@ const getCoupon = async (couponId) => {
 };
 
 async function createCoupon(couponId, tripId) {
+    // Insert a new coupon into the database, ignoring duplicates.
     await db.query(
         `
     INSERT IGNORE INTO coupons (id, trip_id)
@@ -606,6 +610,7 @@ const getLeaderboard = async (tripId) => {
     try {
         const players = await getPlayersDetailsByTripId(tripId);
         
+        // Fetch the initiator ID and name of the cafe for the specified trip.
         const [tripRows] = await db.query(
             `
             SELECT t.initiator_id, c.name AS cafe_name
@@ -684,9 +689,13 @@ const getFinalDate = (trip) => {
 
 const clearTripData = async (tripId) => {
     try {
+        // Delete all votes associated with the trip ID.
         await db.query(`DELETE FROM votes WHERE trip_id = ?`, [tripId]);
+        // Delete all voter records associated with the trip ID.
         await db.query(`DELETE FROM trip_voters WHERE trip_id = ?`, [tripId]);
+        // Delete all player records linked to the trip ID.
         await db.query(`DELETE FROM trip_players WHERE trip_id = ?`, [tripId]);
+        // Delete all possible dates proposed for the trip ID.
         await db.query(`DELETE FROM trip_dates WHERE trip_id = ?`, [tripId]);
         console.log(`[DATABASE] Cleared player details, votes, and dates for trip: ${tripId}`);
     } catch (error) {

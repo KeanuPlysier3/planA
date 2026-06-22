@@ -2,9 +2,9 @@ import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import routes from "./routes.jsx";
 
-// This tells React to ignore the "/dist" part of the URL
+// This tells React to ignore the "/planA" part of the URL
 const router = createBrowserRouter(routes, {
-  basename: "/dist" 
+  basename: "/planA" 
 });
 
 ReactDOM.createRoot(document.getElementById("root")).render(

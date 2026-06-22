@@ -1,5 +1,4 @@
 import Root from "./root.jsx";
-import HomePage from "./routes/home.jsx";
 
 import TripPage from "./routes/trip.jsx";
 import {
@@ -38,7 +37,8 @@ export default [
     children: [
       {
         index: true,
-        element: <HomePage />
+        element: <Initiator />,
+        action: initiatorAction
       },
       {
         path: "friend/:tripId",

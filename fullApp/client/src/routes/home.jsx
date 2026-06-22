@@ -1,7 +1,7 @@
 import QRCode from "qrcode-generator";
 
 export default function Home() {
-  const url = `${window.location.origin}/dist/initiator`;
+  const url = `${window.location.origin}/planA/initiator`;
 
   const qr = QRCode(4, "L");
   qr.addData(url);
