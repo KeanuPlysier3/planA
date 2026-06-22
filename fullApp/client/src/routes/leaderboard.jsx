@@ -12,7 +12,7 @@ export default function Leaderboard() {
     const players = leaderboard.players;
     const canClose = players.length >= 2;
     const initiatorPage = leaderboard.trip.initiatorId === localStorage.getItem("playerId");
-    const url = `${window.location.origin}/friend/${tripId}`
+    const url = `${window.location.origin}/dist/friend/${tripId}`
 
     const [showSuccess, setShowSuccess] = useState(() => {
         return localStorage.getItem("alreadyVisited") !== "true";

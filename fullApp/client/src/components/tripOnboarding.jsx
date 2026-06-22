@@ -44,8 +44,8 @@ export default function TripOnboarding({ setTripState }) {
                     <div className="trip-onboarding__text__section trip-onboarding__text__section-1">
                         <p className="trip-onboarding__subtitle dark">Earn a free drink</p>
                         <h2 className="title">Try to beat me!</h2>
-                        <p className="text trip-onboarding__text-1-dark"><span className="highlight-bold">You are invited</span> to a trip to Antwerp and a local bar! You can get a free drink if you <span className="highlight-bold">compete with your friends and win!</span>  </p>
-                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>continue</button>
+                        <p className="text transparent__black"><span className="highlight-bold">You are invited</span> to a trip to Antwerp and a local bar! You can get a free drink if you <span className="highlight-bold">compete with your friends and win!</span>  </p>
+                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
@@ -69,17 +69,17 @@ export default function TripOnboarding({ setTripState }) {
                     </div>
                     <div className="trip-onboarding__text__section trip-onboarding__text__section-2">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
-                        <h2 className="title">Compete 2 win</h2>
-                        <p className="text trip-onboarding__text-2">Play the <span className="highlight-yellow">game</span> and compete with your friends for a <span className="highlight-yellow">free drink!</span></p>
-                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>continue</button>
+                        <h2 className="title">Play and taste the win!</h2>
+                        <p className="text trip-onboarding__text-2 transparent__black">You can win the voucher for a <span className="highlight-bold">free drink</span> if you get the <span className="highlight-bold">highest score.</span></p>
+                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
 
-            {onboardingState === 2 && (
+            {onboardingState === 3 && (
                 <section key={onboardingState} className="trip-onboarding trip-onboarding-3">
                     <button className="trip-onboarding__skip" type="button" onClick={handleSkipToLast}>
-                        <p>skip</p>
+                        <p>Skip</p>
                         <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.750127 0.75C0.750127 0.75 8.75006 6.64187 8.75006 8.75C8.75006 10.8583 0.750061 16.75 0.750061 16.75" stroke="#79775B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -92,13 +92,13 @@ export default function TripOnboarding({ setTripState }) {
                     <div className="trip-onboarding__text__section trip-onboarding__text__section-3">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
                         <h2 className="title">Plan with Ease</h2>
-                        <p className="text trip-onboarding__text-3">To cash in your coupon, plan a date to hangout with your crew!</p>
-                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>continue</button>
+                        <p className="text trip-onboarding__text-3 transparent__black">Vote for the <span className="highlight-bold">hang out date</span> for your friend group to claim the <span className="highlight-bold">free drink.</span></p>
+                        <button type="button" className="trip-onboarding__button" onClick={() => { setTripState(1) }}>Continue</button>
                     </div>
                 </section>
             )}
 
-            {onboardingState === 3 && (
+            {onboardingState === 2 && (
                 <section key={onboardingState} className="trip-onboarding trip-onboarding-4">
                   
 
@@ -109,8 +109,8 @@ export default function TripOnboarding({ setTripState }) {
                     <div className="trip-onboarding__text__section trip-onboarding__text__section-4">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
                         <h2 className="title">You are the mc</h2>
-                        <p className="text trip-onboarding__text-4">Use <span className="highlight-yellow">your face</span> to create a personalized <span className="highlight-yellow">in-game character</span></p>
-                        <button type="button" className="trip-onboarding__button" onClick={() => {setTripState(1)}}>continue</button>
+                        <p className="text trip-onboarding__text-4 transparent__black">If you’re up for it, flash those pearly whites and <span className="highlight-bold">create your character</span> in a few seconds</p>
+                        <button type="button" className="trip-onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}

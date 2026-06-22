@@ -55,13 +55,13 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                     <div className="onboarding__text__section onboarding__text__section-1 ">
         
                         <h2 className="onboarding__antwerp">Your hangout starts here!</h2>
-                        <p className="text onboarding__text-1">The city where plans make it out of the groupchat.</p>
-                        <button type="button" className="onboarding__button" onClick={handleContinue}>continue</button>
+                        <p className="text onboarding__text-1 transparent__black">Antwerp the city where <span className="highlight-bold">plans</span> make it out of the groupchat.</p>
+                        <button type="button" className="onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
 
-            {onboardingState === 1 && (
+            {onboardingState === 2 && (
                 <section key={onboardingState} className="onboarding onboarding-2">
                     <button className="onboarding__skip" type="button" onClick={handleSkipToLast}>
                         <p>Skip</p>
@@ -78,17 +78,17 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                     </div>
                     <div className="onboarding__text__section onboarding__text__section-2">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
-                        <h2 className="title">Compete 2 win</h2>
-                        <p className="text onboarding__text-2">Play the <span className="highlight-yellow">game</span> and compete with your friends for a <span className="highlight-yellow">free drink!</span></p>
-                        <button type="button" className="onboarding__button" onClick={handleContinue}>continue</button>
+                        <h2 className="title">Play and taste the win!</h2>
+                        <p className="text onboarding__text-2 transparent__black"><span className="highlight-bold">Your run kicks off the planning.</span> Play the game and compete with your friends for a free drink!</p>
+                        <button type="button" className="onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
 
-            {onboardingState === 2 && (
+            {onboardingState === 1 && (
                 <section key={onboardingState} className="onboarding onboarding-3">
                     <button className="onboarding__skip" type="button" onClick={handleSkipToLast}>
-                        <p>skip</p>
+                        <p>Skip</p>
                         <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.750127 0.75C0.750127 0.75 8.75006 6.64187 8.75006 8.75C8.75006 10.8583 0.750061 16.75 0.750061 16.75" stroke="#79775B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -100,9 +100,10 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                     </div>
                     <div className="onboarding__text__section onboarding__text__section-3">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
-                        <h2 className="title">Plan with Ease</h2>
-                        <p className="text onboarding__text-3">To cash in your coupon, plan a date to hangout with your crew!</p>
-                        <button type="button" className="onboarding__button" onClick={handleContinue}>continue</button>
+                        <h2 className="title">Plan your
+                            Antwerp hangout</h2>
+                        <p className="text onboarding__text-3 transparent__black"><span className="highlight-bold">You’re the first spark: play the game</span>, fill in the details and share with friends to finally make that hangout happen.</p>
+                        <button type="button" className="onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
@@ -110,7 +111,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
             {onboardingState === 3 && (
                 <section key={onboardingState} className="onboarding onboarding-4">
                     <button className="onboarding__skip" type="button" onClick={() => setOnboardingState(4)}>
-                        <p>skip</p>
+                        <p>Skip</p>
                         <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.750127 0.75C0.750127 0.75 8.75006 6.64187 8.75006 8.75C8.75006 10.8583 0.750061 16.75 0.750061 16.75" stroke="#79775B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -123,8 +124,8 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                     <div className="onboarding__text__section onboarding__text__section-4">
                         <Pagination currentStage={onboardingState} setStage={setOnboardingState} />
                         <h2 className="title">You are the mc</h2>
-                        <p className="text onboarding__text-4">Use <span className="highlight-yellow">your face</span> to create a personalized <span className="highlight-yellow">in-game character</span></p>
-                        <button type="button" className="onboarding__button" onClick={handleContinue}>continue</button>
+                        <p className="text onboarding__text-4 transparent__black">Use If you’re up for it, flash those pearly whites and <span className="highlight-bold">create your character in a few seconds.</span></p>
+                        <button type="button" className="onboarding__button" onClick={handleContinue}>Continue</button>
                     </div>
                 </section>
             )}
@@ -207,7 +208,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
             {onboardingState === 6 && (
                 <section className="onboarding onboarding-5 character-preview">
                     <div className="onboarding__top character-preview__top">
-                        <h2 className="title">name your character!</h2>
+                        <h2 className="title">Name your character!</h2>
                     </div>
 
                     <div className="onboarding__scene character-preview__scene">
@@ -244,7 +245,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                             disabled={!nickname.trim()}
                             onClick={() => setOnboardingState(7)}
                         >
-                           continue
+                           Continue
                         </button>
                     </div>
                 </section>
@@ -256,7 +257,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                 <section className="onboarding onboarding-5 character-preview character-preview--instructions-active">
                         <div className="onboarding__top character-preview__top">
                         <h2 className="title">Are you ready!</h2>
-                        <h2 className="text"><span>tap to jump</span> over obstacles and collect points. You only get <span>3 tries</span> to score as high as possible!</h2>
+                        <h2 className="text"><span>Tap to jump</span> over obstacles and collect points. You only get <span>3 tries</span> to score as high as possible!</h2>
                     </div>
 
                     <div className="onboarding__scene character-preview__scene">
@@ -279,7 +280,7 @@ export default function InitiatorOnboarding({ onComplete, nickname, setNickname,
                             disabled={!nickname.trim()}
                             onClick={() => onComplete()}
                         >
-                           continue
+                           Continue
                         </button>
                     </div>
                 </section>
